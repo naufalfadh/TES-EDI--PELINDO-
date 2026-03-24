@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - POS App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand fw-bold">POS App</span>
+        <div class="navbar-nav ms-auto flex-row gap-2">
+            <a class="nav-link" href="items.html">Item</a>
+            <a class="nav-link" href="pos.html">POS</a>
+            <a class="nav-link active" href="reports.html">Laporan</a>
+            <button class="btn btn-sm btn-danger ms-3" onclick="logout()">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h4 class="fw-bold mb-4">Laporan</h4>
+
+    <!-- Tab -->
+    <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+            <button class="nav-link active" onclick="showTab('pos')">
+                Laporan POS
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" onclick="showTab('stok')">
+                Laporan Stok
+            </button>
+        </li>
+    </ul>
+
+    <div id="tabPos">
+        <div class="row mb-4" id="summaryCards">
+            <div class="col-md-4">
+                <div class="card bg-primary text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>Total Transaksi</h6>
+                        <h3 id="totalTrx">-</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>Total Pendapatan</h6>
+                        <h3 id="totalPendapatan">-</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-info text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>Total Item Terjual</h6>
+                        <h3 id="totalItemTerjual">-</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Tanggal</th>
+                            <th>Nama Item</th>
+                            <th>Kategori</th>
+                            <th>Jumlah</th>
+                            <th>Harga/Item</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="posReportTable">
+                        <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="tabStok" class="d-none">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok Saat Ini</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stokTable">
+                        <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script>
+    checkAuth();
+
+    function showTab(tab) {
+        document.getElementById('tabPos').classList.toggle('d-none', tab !== 'pos');
+        document.getElementById('tabStok').classList.toggle('d-none', tab !== 'stok');
+
+        document.querySelectorAll('.nav-link').forEach((el, i) => {
+            el.classList.toggle('active', 
+                (tab === 'pos' && i === 0) || (tab === 'stok' && i === 1));
+        });
+
+        if (tab === 'stok') loadStok();
+    }
+
+    async function loadPosReport() {
+        const res = await fetch(`${API_URL}/pos/reports`, {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+        });
+        const data = await res.json();
+        const tbody = document.getElementById('posReportTable');
+
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Belum ada laporan</td></tr>';
+            return;
+        }
+
+        const totalTrx = data.length;
+        const totalPendapatan = data.reduce((sum, t) => sum + t.totalHarga, 0);
+        const totalItemTerjual = data.reduce((sum, t) => sum + t.jumlahItem, 0);
+
+        document.getElementById('totalTrx').textContent = totalTrx;
+        document.getElementById('totalPendapatan').textContent = 
+            'Rp ' + totalPendapatan.toLocaleString('id-ID');
+        document.getElementById('totalItemTerjual').textContent = totalItemTerjual;
+
+        tbody.innerHTML = data.reverse().map((t, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${new Date(t.tanggalTransaksi).toLocaleString('id-ID')}</td>
+                <td>${t.namaItem}</td>
+                <td><span class="badge bg-info text-dark">${t.kategori}</span></td>
+                <td>${t.jumlahItem}</td>
+                <td>Rp ${t.hargaPerItem.toLocaleString('id-ID')}</td>
+                <td class="fw-bold text-success">
+                    Rp ${t.totalHarga.toLocaleString('id-ID')}
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async function loadStok() {
+        const res = await fetch(`${API_URL}/items/stock`, {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+        });
+        const data = await res.json();
+        const tbody = document.getElementById('stokTable');
+
+        if (data.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Belum ada data</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map((item, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${item.namaBarang}</td>
+                <td><span class="badge bg-info text-dark">${item.kategori}</span></td>
+                <td>Rp ${item.harga.toLocaleString('id-ID')}</td>
+                <td>${item.stok}</td>
+                <td>
+                    <span class="badge ${
+                        item.stok === 0 ? 'bg-danger' : 
+                        item.stok <= 5 ? 'bg-warning text-dark' : 'bg-success'
+                    }">
+                        ${item.stok === 0 ? 'Habis' : 
+                          item.stok <= 5 ? 'Hampir Habis' : 'Tersedia'}
+                    </span>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    loadPosReport();
+</script>
+</body>
+</html>

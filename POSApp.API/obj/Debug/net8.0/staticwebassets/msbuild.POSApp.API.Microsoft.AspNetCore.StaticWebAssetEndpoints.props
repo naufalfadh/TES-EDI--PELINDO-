@@ -1,0 +1,52 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/07ed805e-d74b-415a-918b-7d3eacbf855e.jpg">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\07ed805e-d74b-415a-918b-7d3eacbf855e.jpg'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ASzwHTG2RMJ\u002BZd\u002Br8Dpwy52CvIU78/wTZji9grxiaHE="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"2953188"},{"Name":"Content-Type","Value":"image/jpeg"},{"Name":"ETag","Value":"\u0022ASzwHTG2RMJ\u002BZd\u002Br8Dpwy52CvIU78/wTZji9grxiaHE=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:36:01 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/07ed805e-d74b-415a-918b-7d3eacbf855e.xcvdswbqku.jpg">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\07ed805e-d74b-415a-918b-7d3eacbf855e.jpg'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"xcvdswbqku"},{"Name":"integrity","Value":"sha256-ASzwHTG2RMJ\u002BZd\u002Br8Dpwy52CvIU78/wTZji9grxiaHE="},{"Name":"label","Value":"_content/POSApp.API/uploads/07ed805e-d74b-415a-918b-7d3eacbf855e.jpg"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2953188"},{"Name":"Content-Type","Value":"image/jpeg"},{"Name":"ETag","Value":"\u0022ASzwHTG2RMJ\u002BZd\u002Br8Dpwy52CvIU78/wTZji9grxiaHE=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:36:01 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"68116"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:29:42 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.tagklvjdl4.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tagklvjdl4"},{"Name":"integrity","Value":"sha256-hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY="},{"Name":"label","Value":"_content/POSApp.API/uploads/1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"68116"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:29:42 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/4673b079-dd7f-4d85-a185-78abc4313dc3.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\4673b079-dd7f-4d85-a185-78abc4313dc3.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"68116"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:28:55 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/4673b079-dd7f-4d85-a185-78abc4313dc3.tagklvjdl4.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\4673b079-dd7f-4d85-a185-78abc4313dc3.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tagklvjdl4"},{"Name":"integrity","Value":"sha256-hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY="},{"Name":"label","Value":"_content/POSApp.API/uploads/4673b079-dd7f-4d85-a185-78abc4313dc3.png"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"68116"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:28:55 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/fc4a6a08-0042-4477-b694-0a181daa7f93.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\fc4a6a08-0042-4477-b694-0a181daa7f93.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"68116"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:29:10 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/POSApp.API/uploads/fc4a6a08-0042-4477-b694-0a181daa7f93.tagklvjdl4.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\fc4a6a08-0042-4477-b694-0a181daa7f93.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"tagklvjdl4"},{"Name":"integrity","Value":"sha256-hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY="},{"Name":"label","Value":"_content/POSApp.API/uploads/fc4a6a08-0042-4477-b694-0a181daa7f93.png"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"68116"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022hRCPLrR/DPETNis\u002B93s0nxAQWyxgdhNozfFve6gxMtY=\u0022"},{"Name":"Last-Modified","Value":"Tue, 24 Mar 2026 03:29:10 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

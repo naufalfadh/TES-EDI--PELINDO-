@@ -1,0 +1,434 @@
+{
+  "Version": 1,
+  "Hash": "rT9cFzoJzZwuzJJGpuhPiW2eEfVx6Vky2g+/S5FUgaE=",
+  "Source": "POSApp.API",
+  "BasePath": "_content/POSApp.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "POSApp.API\\wwwroot",
+      "Source": "POSApp.API",
+      "ContentRoot": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\",
+      "BasePath": "_content/POSApp.API",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\07ed805e-d74b-415a-918b-7d3eacbf855e.jpg",
+      "SourceId": "POSApp.API",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\",
+      "BasePath": "_content/POSApp.API",
+      "RelativePath": "uploads/07ed805e-d74b-415a-918b-7d3eacbf855e#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "xcvdswbqku",
+      "Integrity": "ASzwHTG2RMJ+Zd+r8Dpwy52CvIU78/wTZji9grxiaHE=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\07ed805e-d74b-415a-918b-7d3eacbf855e.jpg"
+    },
+    {
+      "Identity": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png",
+      "SourceId": "POSApp.API",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\",
+      "BasePath": "_content/POSApp.API",
+      "RelativePath": "uploads/1eee7ed4-b3dc-4f1a-93a3-df029d7baadc#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "tagklvjdl4",
+      "Integrity": "hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png"
+    },
+    {
+      "Identity": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\4673b079-dd7f-4d85-a185-78abc4313dc3.png",
+      "SourceId": "POSApp.API",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\",
+      "BasePath": "_content/POSApp.API",
+      "RelativePath": "uploads/4673b079-dd7f-4d85-a185-78abc4313dc3#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "tagklvjdl4",
+      "Integrity": "hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\4673b079-dd7f-4d85-a185-78abc4313dc3.png"
+    },
+    {
+      "Identity": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\fc4a6a08-0042-4477-b694-0a181daa7f93.png",
+      "SourceId": "POSApp.API",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\",
+      "BasePath": "_content/POSApp.API",
+      "RelativePath": "uploads/fc4a6a08-0042-4477-b694-0a181daa7f93#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "tagklvjdl4",
+      "Integrity": "hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\fc4a6a08-0042-4477-b694-0a181daa7f93.png"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "uploads/07ed805e-d74b-415a-918b-7d3eacbf855e.jpg",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\07ed805e-d74b-415a-918b-7d3eacbf855e.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2953188"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ASzwHTG2RMJ+Zd+r8Dpwy52CvIU78/wTZji9grxiaHE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:36:01 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ASzwHTG2RMJ+Zd+r8Dpwy52CvIU78/wTZji9grxiaHE="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/07ed805e-d74b-415a-918b-7d3eacbf855e.xcvdswbqku.jpg",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\07ed805e-d74b-415a-918b-7d3eacbf855e.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2953188"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ASzwHTG2RMJ+Zd+r8Dpwy52CvIU78/wTZji9grxiaHE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:36:01 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xcvdswbqku"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/07ed805e-d74b-415a-918b-7d3eacbf855e.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ASzwHTG2RMJ+Zd+r8Dpwy52CvIU78/wTZji9grxiaHE="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "68116"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:29:42 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.tagklvjdl4.png",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "68116"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:29:42 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tagklvjdl4"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/1eee7ed4-b3dc-4f1a-93a3-df029d7baadc.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/4673b079-dd7f-4d85-a185-78abc4313dc3.png",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\4673b079-dd7f-4d85-a185-78abc4313dc3.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "68116"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:28:55 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/4673b079-dd7f-4d85-a185-78abc4313dc3.tagklvjdl4.png",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\4673b079-dd7f-4d85-a185-78abc4313dc3.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "68116"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:28:55 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tagklvjdl4"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/4673b079-dd7f-4d85-a185-78abc4313dc3.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/fc4a6a08-0042-4477-b694-0a181daa7f93.png",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\fc4a6a08-0042-4477-b694-0a181daa7f93.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "68116"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:29:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/fc4a6a08-0042-4477-b694-0a181daa7f93.tagklvjdl4.png",
+      "AssetFile": "D:\\TES KERJA\\EDI (PELINDO)\\POSApp\\POSApp.API\\wwwroot\\uploads\\fc4a6a08-0042-4477-b694-0a181daa7f93.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "68116"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 24 Mar 2026 03:29:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tagklvjdl4"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/fc4a6a08-0042-4477-b694-0a181daa7f93.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-hRCPLrR/DPETNis+93s0nxAQWyxgdhNozfFve6gxMtY="
+        }
+      ]
+    }
+  ]
+}

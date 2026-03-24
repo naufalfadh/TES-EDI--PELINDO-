@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS - POS App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand fw-bold">POS App</span>
+        <div class="navbar-nav ms-auto flex-row gap-2">
+            <a class="nav-link" href="items.html">Item</a>
+            <a class="nav-link active" href="pos.html">POS</a>
+            <a class="nav-link" href="reports.html">Laporan</a>
+            <button class="btn btn-sm btn-danger ms-3" onclick="logout()">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h4 class="fw-bold mb-4">Point of Sale</h4>
+
+    <div id="alert" class="alert d-none"></div>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Form Transaksi
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Pilih Item</label>
+                        <select id="itemSelect" class="form-select" onchange="onItemChange()">
+                            <option value="">-- Pilih Item --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Kategori</label>
+                        <input type="text" id="kategoriInfo" class="form-control" 
+                               readonly placeholder="-">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Harga per Item</label>
+                        <input type="text" id="hargaInfo" class="form-control" 
+                               readonly placeholder="-">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Stok Tersedia</label>
+                        <input type="text" id="stokInfo" class="form-control" 
+                               readonly placeholder="-">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Jumlah Item</label>
+                        <input type="number" id="jumlahItem" class="form-control" 
+                               min="1" value="1" onchange="hitungTotal()">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Total Harga</label>
+                        <input type="text" id="totalHarga" class="form-control fw-bold text-success" 
+                               readonly>
+                    </div>
+
+                    <button onclick="prosesTransaksi()" class="btn btn-success w-100 fw-bold">
+                        Proses Transaksi
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white fw-bold">
+                    Riwayat Transaksi Hari Ini
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th>Item</th>
+                                <th>Kategori</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionTable">
+                            <tr><td colspan="5" class="text-center p-3">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+<script>
+    checkAuth();
+    let items = [];
+
+    async function loadItems() {
+        const res = await fetch(`${API_URL}/items`, {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+        });
+        items = await res.json();
+        const select = document.getElementById('itemSelect');
+        select.innerHTML = '<option value="">-- Pilih Item --</option>';
+        items.forEach(item => {
+            select.innerHTML += `
+                <option value="${item.id}">
+                    ${item.namaBarang} (Stok: ${item.stok})
+                </option>`;
+        });
+    }
+
+    function onItemChange() {
+        const id = parseInt(document.getElementById('itemSelect').value);
+        const item = items.find(i => i.id === id);
+        if (item) {
+            document.getElementById('kategoriInfo').value = item.kategori;
+            document.getElementById('hargaInfo').value = 
+                'Rp ' + item.harga.toLocaleString('id-ID');
+            document.getElementById('stokInfo').value = item.stok;
+            document.getElementById('jumlahItem').max = item.stok;
+            hitungTotal();
+        } else {
+            document.getElementById('kategoriInfo').value = '';
+            document.getElementById('hargaInfo').value = '';
+            document.getElementById('stokInfo').value = '';
+            document.getElementById('totalHarga').value = '';
+        }
+    }
+
+    function hitungTotal() {
+        const id = parseInt(document.getElementById('itemSelect').value);
+        const item = items.find(i => i.id === id);
+        const jumlah = parseInt(document.getElementById('jumlahItem').value) || 0;
+        if (item) {
+            const total = item.harga * jumlah;
+            document.getElementById('totalHarga').value = 
+                'Rp ' + total.toLocaleString('id-ID');
+        }
+    }
+
+    async function prosesTransaksi() {
+        const itemId = parseInt(document.getElementById('itemSelect').value);
+        const jumlahItem = parseInt(document.getElementById('jumlahItem').value);
+
+        if (!itemId) return showAlert('Pilih item terlebih dahulu!', 'warning');
+        if (!jumlahItem || jumlahItem < 1) 
+            return showAlert('Jumlah item harus minimal 1!', 'warning');
+
+        const res = await fetch(`${API_URL}/pos/transactions`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${getToken()}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ itemId, jumlahItem })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            showAlert('Transaksi berhasil diproses!', 'success');
+            document.getElementById('itemSelect').value = '';
+            document.getElementById('kategoriInfo').value = '';
+            document.getElementById('hargaInfo').value = '';
+            document.getElementById('stokInfo').value = '';
+            document.getElementById('jumlahItem').value = 1;
+            document.getElementById('totalHarga').value = '';
+            await loadItems();
+            loadTransactions();
+        } else {
+            showAlert(data.message || 'Transaksi gagal!', 'danger');
+        }
+    }
+
+    async function loadTransactions() {
+        const res = await fetch(`${API_URL}/pos/transactions`, {
+            headers: { 'Authorization': `Bearer ${getToken()}` }
+        });
+        const transactions = await res.json();
+        const tbody = document.getElementById('transactionTable');
+
+        if (transactions.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted p-3">Belum ada transaksi</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = transactions.reverse().map(t => `
+            <tr>
+                <td>${t.item?.namaBarang || '-'}</td>
+                <td><span class="badge bg-info text-dark">${t.kategori}</span></td>
+                <td>${t.jumlahItem}</td>
+                <td>Rp ${t.totalHarga.toLocaleString('id-ID')}</td>
+                <td>${new Date(t.tanggalTransaksi).toLocaleString('id-ID')}</td>
+            </tr>
+        `).join('');
+    }
+
+    function showAlert(msg, type) {
+        const el = document.getElementById('alert');
+        el.className = `alert alert-${type}`;
+        el.textContent = msg;
+        setTimeout(() => el.className = 'alert d-none', 3000);
+    }
+
+    loadItems();
+    loadTransactions();
+</script>
+</body>
+</html>

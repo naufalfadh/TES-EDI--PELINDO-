@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - POS App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-secondary d-flex justify-content-center align-items-center vh-100">
+
+<div class="card shadow-lg p-4" style="width:420px">
+    <div class="text-center mb-4">
+        <h2>POS App</h2>
+        <p class="text-muted">Silakan login untuk melanjutkan</p>
+    </div>
+
+    <div id="alert" class="alert d-none"></div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Username</label>
+        <input type="text" id="username" class="form-control" 
+               placeholder="Masukkan username">
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-bold">Password</label>
+        <input type="password" id="password" class="form-control" 
+               placeholder="Masukkan password">
+    </div>
+    <button onclick="login()" id="btnLogin" class="btn btn-primary w-100 fw-bold">
+        Login
+    </button>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+    if (getToken()) window.location.href = 'items.html';
+
+    async function login() {
+        const btn = document.getElementById('btnLogin');
+        const alertEl = document.getElementById('alert');
+        btn.disabled = true;
+        btn.textContent = 'Loading...';
+
+        try {
+            const res = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: document.getElementById('username').value,
+                    password: document.getElementById('password').value
+                })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                setToken(data.token);
+                window.location.href = 'items.html';
+            } else {
+                alertEl.className = 'alert alert-danger';
+                alertEl.textContent = data.message || 'Login gagal!';
+            }
+        } catch (err) {
+            alertEl.className = 'alert alert-danger';
+            alertEl.textContent = 'Tidak dapat terhubung ke server!';
+        }
+
+        btn.disabled = false;
+        btn.textContent = 'Login';
+    }
+
+    document.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') login();
+    });
+</script>
+</body>
+</html>
